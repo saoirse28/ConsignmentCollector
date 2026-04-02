@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ConsignmentCollector.App.ViewModels"
+    xmlns:conv="clr-namespace:ConsignmentCollector.App.Converters"
+    x:Class="ConsignmentCollector.App.Pages.ItemDetailPage"
+    x:DataType="vm:ItemDetailViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <conv:StatusColorConverter x:Key="StatusColor" />
+    </ContentPage.Resources>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Edit" Command="{Binding EditCommand}" />
+        <ToolbarItem Text="Sold" Command="{Binding MarkSoldCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16">
+            <!-- Header card -->
+            <Border StrokeShape="RoundRectangle 12" Stroke="#e0e0e0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+                    Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{Binding Item.Name}"
+                           FontSize="28" FontAttributes="Bold" />
+                    <Label Text="{Binding Item.Description}"
+                           FontSize="15" TextColor="Gray"
+                           IsVisible="{Binding Item.Description, Converter={StaticResource StatusColor}}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Border BackgroundColor="{Binding Item.Status, Converter={StaticResource StatusColor}}"
+                                StrokeThickness="0" Padding="12,6" HorizontalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                            <Label Text="{Binding Item.Status}"
+                                   FontSize="13" TextColor="White" FontAttributes="Bold" />
+                        </Border>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding Item.SyncState}"
+                               FontSize="13" TextColor="Gray"
+                               VerticalOptions="Center"
+                               HorizontalOptions="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Pricing -->
+            <Border StrokeShape="RoundRectangle 12" Stroke="#e0e0e0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+                    Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Pricing" FontSize="18" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+                        <Label Grid.Row="0" Text="Asking Price" TextColor="Gray" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="{Binding Item.AskingPrice, StringFormat='${0:F2}'}"
+                               FontAttributes="Bold" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="1" Text="Min Price" TextColor="Gray" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding Item.MinPrice, StringFormat='${0:F2}'}"
+                               HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="2" Text="Sale Price" TextColor="Gray" />
+                        <Label Grid.Row="2" Grid.Column="1"
+                               Text="{Binding Item.SalePrice, StringFormat='${0:F2}'}"
+                               HorizontalTextAlignment="End"
+                               IsVisible="{Binding Item.SalePrice, Converter={StaticResource StatusColor}}" />
+
+                        <Label Grid.Row="3" Text="Commission" TextColor="Gray" />
+                        <Label Grid.Row="3" Grid.Column="1"
+                               HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Store info -->
+            <Border StrokeShape="RoundRectangle 12" Stroke="#e0e0e0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+                    Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Store" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding Item.StoreName}" FontSize="16" />
+                    <Label Text="{Binding Item.StoreLocation}"
+                           FontSize="14" TextColor="Gray"
+                           IsVisible="{Binding Item.StoreLocation, Converter={StaticResource StatusColor}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Details -->
+            <Border StrokeShape="RoundRectangle 12" Stroke="#e0e0e0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+                    Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Details" FontSize="18" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
+                        <Label Grid.Row="0" Text="SKU" TextColor="Gray" />
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="{Binding Item.Sku}" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="1" Text="Category" TextColor="Gray" />
+                        <Label Grid.Row="1" Grid.Column="1"
+                               Text="{Binding Item.Category}" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="2" Text="Brand" TextColor="Gray" />
+                        <Label Grid.Row="2" Grid.Column="1"
+                               Text="{Binding Item.Brand}" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="3" Text="Condition" TextColor="Gray" />
+                        <Label Grid.Row="3" Grid.Column="1"
+                               Text="{Binding Item.Condition}" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="4" Text="Consigned" TextColor="Gray" />
+                        <Label Grid.Row="4" Grid.Column="1"
+                               Text="{Binding Item.DateConsigned, StringFormat='{0:MMM d, yyyy}'}"
+                               HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Notes -->
+            <Border StrokeShape="RoundRectangle 12" Stroke="#e0e0e0"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1e1e1e}"
+                    Padding="20"
+                    IsVisible="{Binding Item.Notes, Converter={StaticResource StatusColor}}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Notes" FontSize="18" FontAttributes="Bold" />
+                    <Label Text="{Binding Item.Notes}" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Delete -->
+            <Button Text="🗑 Delete Item"
+                    Command="{Binding DeleteCommand}"
+                    BackgroundColor="#d32f2f" TextColor="White"
+                    CornerRadius="12" Padding="16,14"
+                    Margin="0,8,0,32" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

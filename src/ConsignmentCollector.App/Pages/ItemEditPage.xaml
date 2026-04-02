@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ConsignmentCollector.App.ViewModels"
+    x:Class="ConsignmentCollector.App.Pages.ItemEditPage"
+    x:DataType="vm:ItemEditViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Save" Command="{Binding SaveCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+
+            <!-- Name -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Name *" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Entry Text="{Binding Name}" Placeholder="Item name" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Description -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Description" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Editor Text="{Binding Description}" Placeholder="Describe the item"
+                        HeightRequest="80" FontSize="15" />
+            </VerticalStackLayout>
+
+            <!-- Store Name * -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Store Name *" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Entry Text="{Binding StoreName}" Placeholder="Which store?" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Store Location -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Store Location" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Entry Text="{Binding StoreLocation}" Placeholder="Address or area" FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Pricing row -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Asking Price" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding AskingPrice}" Keyboard="Numeric" Placeholder="0.00" FontSize="16" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Min Price" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding MinPrice}" Keyboard="Numeric" Placeholder="0.00" FontSize="16" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Category / Brand row -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Category" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding Category}" Placeholder="e.g. Clothing" FontSize="16" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Brand" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding Brand}" Placeholder="Brand name" FontSize="16" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- SKU / Condition row -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="SKU / Code" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding Sku}" Placeholder="Barcode or SKU" FontSize="16" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Condition" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <Entry Text="{Binding Condition}" Placeholder="New, Used, etc." FontSize="16" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Status picker -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Status" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Picker ItemsSource="{Binding AvailableStatuses}"
+                        SelectedItem="{Binding Status}"
+                        FontSize="16" />
+            </VerticalStackLayout>
+
+            <!-- Dates row -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Date Consigned" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <DatePicker Date="{Binding DateConsigned}" FontSize="16" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                    <Label Text="Expiration Date" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                    <DatePicker Date="{Binding ExpirationDate}" FontSize="16" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Notes -->
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Notes" FontSize="13" FontAttributes="Bold" TextColor="Gray" />
+                <Editor Text="{Binding Notes}" Placeholder="Additional notes..."
+                        HeightRequest="100" FontSize="15" />
+            </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                               Color="#1a73e8" HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="32" Color="Transparent" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
